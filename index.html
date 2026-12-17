@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1211955331769222');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1211955331769222&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAI MTK - Official Android App</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Base font and background gradient */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0d2b4e 0%, #061124 45%, #040b18 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-x: hidden;
+      color: #ffffff;
+    }
+
+    /* Main Card with glowing top edge border */
+    .app-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(180deg, rgba(10, 29, 53, 0.96) 0%, rgba(7, 20, 38, 0.98) 100%);
+      border-radius: 28px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow:
+        0 25px 60px -15px rgba(0, 0, 0, 0.75),
+        0 0 40px -15px rgba(14, 165, 233, 0.2),
+        inset 0 1px 0 rgba(125, 211, 252, 0.35);
+      overflow: hidden;
+    }
+
+    /* Bright glowing cyan/blue top highlight strip */
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(0, 153, 255, 0) 0%, #00d2ff 35%, #7df9e2 50%, #0099ff 65%, rgba(0, 153, 255, 0) 100%);
+      box-shadow: 0 0 18px 3px rgba(0, 210, 255, 0.65);
+      pointer-events: none;
+    }
+
+    /* Subtle radial ambient glow inside top of card */
+    .card-ambient-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(25, 211, 162, 0.16) 0%, rgba(0, 132, 255, 0.08) 45%, transparent 75%);
+      pointer-events: none;
+    }
+
+    /* Logo glow pulse */
+    @keyframes ringPulse {
+      0%, 100% {
+        box-shadow: 0 0 22px rgba(25, 211, 162, 0.35), 0 0 45px rgba(0, 132, 255, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(25, 211, 162, 0.5), 0 0 55px rgba(0, 132, 255, 0.35);
+      }
+    }
+
+    .logo-outer-glow {
+      border-radius: 50%;
+      animation: ringPulse 3.5s ease-in-out infinite;
+    }
+
+    /* Pulsing teal dot in badge */
+    @keyframes dotPulse {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px #19d3a2;
+      }
+      50% {
+        opacity: 0.65;
+        box-shadow: 0 0 3px #19d3a2;
+      }
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #19d3a2;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    /* Primary Download Button */
+    .download-btn {
+      background: linear-gradient(180deg, #1d9bf0 0%, #0d7be0 52%, #0066cc 100%);
+      border: 1px solid rgba(147, 217, 255, 0.55);
+      box-shadow:
+        0 10px 28px -6px rgba(0, 128, 255, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .download-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 32px -6px rgba(0, 145, 255, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .download-btn:active {
+      transform: translateY(1px) scale(0.985);
+      filter: brightness(0.98);
+      box-shadow:
+        0 6px 16px -4px rgba(0, 128, 255, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Centered Landing Card -->
+  <main class="app-card px-6 sm:px-7 py-9 sm:py-10 text-center">
+    <!-- Subtle inner top ambient light -->
+    <div class="card-ambient-glow"></div>
+
+    <!-- Circular Glowing "SM" Logo -->
+    <div class="relative z-10 flex justify-center mb-6">
+      <div class="logo-outer-glow p-[2px]">
+        <svg width="128" height="128" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SAI MTK Logo">
+          <defs>
+            <!-- Outer ring gradient -->
+            <linearGradient id="outerRingGrad" x1="15" y1="15" x2="125" y2="125" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0095ff" />
+              <stop offset="50%" stop-color="#00f2c3" />
+              <stop offset="100%" stop-color="#0077ff" />
+            </linearGradient>
+
+            <!-- Inner sphere radial gradient -->
+            <radialGradient id="sphereGrad" cx="42%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#38f9d7" />
+              <stop offset="38%" stop-color="#0ea5e9" />
+              <stop offset="78%" stop-color="#0b46b8" />
+              <stop offset="100%" stop-color="#062056" />
+            </radialGradient>
+
+            <!-- Inner glossy ring -->
+            <linearGradient id="innerRingGrad" x1="70" y1="18" x2="70" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7efce0" />
+              <stop offset="45%" stop-color="#00b4d8" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+
+            <!-- Swoosh curve gradient -->
+            <linearGradient id="swooshGrad" x1="30" y1="25" x2="88" y2="122" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="55%" stop-color="#e0f7ff" stop-opacity="0.9" />
+              <stop offset="100%" stop-color="#b3e5fc" stop-opacity="0.95" />
+            </linearGradient>
+
+            <!-- Drop shadow for SM letters -->
+            <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#021330" flood-opacity="0.65" />
+            </filter>
+
+            <clipPath id="sphereClip">
+              <circle cx="70" cy="70" r="48" />
+            </clipPath>
+          </defs>
+
+          <!-- Outer glowing dark frame circle -->
+          <circle cx="70" cy="70" r="64" fill="#051329" stroke="url(#outerRingGrad)" stroke-width="2.5" opacity="0.95" />
+          <!-- Secondary subtle inner bezel -->
+          <circle cx="70" cy="70" r="57" fill="none" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.5" />
+
+          <!-- Inner glowing sphere -->
+          <g clip-path="url(#sphereClip)">
+            <circle cx="70" cy="70" r="48" fill="url(#sphereGrad)" />
+            <!-- Subtle swirling highlight shapes inside sphere -->
+            <ellipse cx="95" cy="58" rx="34" ry="26" transform="rotate(-25 95 58)" fill="#00f2c3" opacity="0.28" />
+            <ellipse cx="44" cy="88" rx="32" ry="22" transform="rotate(20 44 88)" fill="#0055ff" opacity="0.45" />
+            <!-- Dynamic white swoosh ribbon -->
+            <path d="M36 22 C66 44, 78 78, 60 120 L74 120 C88 80, 74 44, 36 22 Z" fill="url(#swooshGrad)" />
+            <!-- Top glass reflection -->
+            <ellipse cx="62" cy="36" rx="28" ry="12" fill="#ffffff" opacity="0.18" />
+          </g>
+
+          <!-- Crisp glowing border around sphere -->
+          <circle cx="70" cy="70" r="48" fill="none" stroke="url(#innerRingGrad)" stroke-width="3" />
+
+          <!-- Stylized Bold "SM" Letters -->
+          <text
+            x="70"
+            y="84"
+            text-anchor="middle"
+            fill="#FFFFFF"
+            font-family="Inter, sans-serif"
+            font-weight="900"
+            font-size="40"
+            letter-spacing="-2"
+            transform="rotate(-10 70 70)"
+            filter="url(#textShadow)"
+          >
+            SM
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Pill Badge -->
+    <div class="relative z-10 flex justify-center mb-5">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0c213a]/90 border border-sky-400/25 shadow-inner">
+        <span class="badge-dot"></span>
+        <span class="text-[11px] font-bold tracking-[0.14em] text-[#cbd5e1] uppercase">Android App</span>
+      </div>
+    </div>
+
+    <!-- Main Heading -->
+    <h1 class="relative z-10 text-[34px] sm:text-[38px] font-black tracking-tight leading-none uppercase mb-2.5">
+      <span class="text-white">SAI </span><span class="text-[#19d3a2]">MTK</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="relative z-10 text-[15px] font-medium text-[#cbd5e1] mb-7">
+      Official Android Application
+    </p>
+
+    <!-- Info Bar -->
+    <div class="relative z-10 w-full flex items-center justify-center rounded-xl bg-[#0d1f38]/90 border border-slate-500/25 py-3 px-3 mb-6 shadow-inner">
+      <!-- Left: Android APK -->
+      <div class="flex-1 flex items-center justify-center gap-2 text-[13px] font-semibold text-white">
+        <svg class="w-4 h-4 text-[#19d3a2] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="2.5" />
+          <line x1="12" y1="18" x2="12.01" y2="18" />
+        </svg>
+        <span>Android APK</span>
+      </div>
+
+      <!-- Vertical Divider -->
+      <div class="w-px h-5 bg-slate-500/35 shrink-0"></div>
+
+      <!-- Right: Direct Download -->
+      <div class="flex-1 flex items-center justify-center gap-2 text-[13px] font-semibold text-white">
+        <svg class="w-4 h-4 text-[#19d3a2] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z" />
+        </svg>
+        <span>Direct Download</span>
+      </div>
+    </div>
+
+    <!-- Primary Download APK Button -->
+    <div class="relative z-10 mb-5">
+      <a
+        href="https://www.saimatkaoriginal.com/downloads/SaiMatka.apk"
+        download="SaiMatka.apk"
+        class="download-btn w-full inline-flex items-center justify-center gap-3 py-4 px-6 rounded-2xl text-white font-extrabold text-[17px] tracking-wide uppercase cursor-pointer select-none"
+      >
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12" />
+          <path d="m7 11 5 5 5-5" />
+          <path d="M5 19h14" />
+        </svg>
+        <span>Download APK</span>
+      </a>
+    </div>
+
+    <!-- Footer Security Label -->
+    <div class="relative z-10 inline-flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-slate-400 uppercase mb-3">
+      <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-6 7.72V19a1 1 0 1 0 2 0v-1.28a2 2 0 1 0-2 0ZM10 7a2 2 0 1 1 4 0v3h-4V7Z" />
+      </svg>
+      <span>Direct APK Download</span>
+    </div>
+
+    <!-- Footer Instruction Text -->
+    <p class="relative z-10 text-[12.5px] leading-relaxed text-[#94a3b8] px-2">
+      Download the APK, open the file on your Android device, and follow the installation prompts.
+    </p>
+  </main>
+
+</body>
+</html>
